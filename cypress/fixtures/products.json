@@ -1,0 +1,15 @@
+{
+  "searchTerms": {
+    "existing": "Dress",
+    "existing2": "Top",
+    "nonExistent": "xyzproductnotexists999"
+  },
+  "cardDetails": {
+    "name": "Khadijah Muhammad",
+    "number": "4111111111111111",
+    "cvv": "123",
+    "month": "12",
+    "year": "2027"
+  },
+  "orderComment": "Please deliver before 5 PM. QA automation test order."
+}

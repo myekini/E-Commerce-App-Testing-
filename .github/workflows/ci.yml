@@ -1,0 +1,122 @@
+name: QA Automation Suite — CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Environment Variables
+#  Note: Store sensitive values (email, password) in GitHub Repository Secrets
+#  Go to: Settings → Secrets and Variables → Actions → New repository secret
+# ─────────────────────────────────────────────────────────────────────────────
+env:
+  CYPRESS_VALID_EMAIL: ${{ secrets.VALID_EMAIL }}
+  CYPRESS_VALID_PASSWORD: ${{ secrets.VALID_PASSWORD }}
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  #  JOB 1: UI Tests — Cypress + Cucumber BDD
+  # ───────────────────────────────────────────────────────────────────────────
+  cypress-tests:
+    name: 🌐 Layer 1 — Cypress UI Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      - name: 🌐 Run Cypress Tests (Headless — Chrome)
+        run: npx cypress run --browser chrome --headless
+        env:
+          CYPRESS_baseUrl: https://automationexercise.com
+          # Cypress automatically picks up CYPRESS_* env vars and maps them
+          # to Cypress.env() values without the CYPRESS_ prefix
+
+      - name: 📊 Upload Cypress Screenshots on Failure
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: reports/cypress/screenshots
+          retention-days: 7
+
+      - name: 🎬 Upload Cypress Videos
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-videos
+          path: reports/cypress/videos
+          retention-days: 7
+
+  # ───────────────────────────────────────────────────────────────────────────
+  #  JOB 2: API Tests — Newman CLI
+  # ───────────────────────────────────────────────────────────────────────────
+  newman-tests:
+    name: 🔌 Layer 2 — Newman API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      - name: 🔌 Run Newman API Tests
+        run: npm run newman:run
+
+      - name: 📊 Upload Newman HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-html-report
+          path: reports/newman/newman-report.html
+          retention-days: 14
+
+  # ───────────────────────────────────────────────────────────────────────────
+  #  JOB 3: Pipeline Summary (runs after both jobs)
+  # ───────────────────────────────────────────────────────────────────────────
+  pipeline-summary:
+    name: 📋 Pipeline Summary
+    runs-on: ubuntu-latest
+    needs: [cypress-tests, newman-tests]
+    if: always()
+
+    steps:
+      - name: ✅ All Tests Passed
+        if: ${{ needs.cypress-tests.result == 'success' && needs.newman-tests.result == 'success' }}
+        run: |
+          echo "════════════════════════════════════════════"
+          echo "  ✅ ALL TESTS PASSED — Quality Gate Clear"
+          echo "  Layer 1 (UI):  PASSED ✅"
+          echo "  Layer 2 (API): PASSED ✅"
+          echo "════════════════════════════════════════════"
+
+      - name: ❌ One or More Tests Failed
+        if: ${{ needs.cypress-tests.result == 'failure' || needs.newman-tests.result == 'failure' }}
+        run: |
+          echo "════════════════════════════════════════════"
+          echo "  ❌ PIPELINE FAILED — Review Required"
+          echo "  Layer 1 (UI):  ${{ needs.cypress-tests.result }}"
+          echo "  Layer 2 (API): ${{ needs.newman-tests.result }}"
+          echo "════════════════════════════════════════════"
+          exit 1

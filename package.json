@@ -1,0 +1,35 @@
+{
+  "name": "qa-automation-suite",
+  "version": "1.0.0",
+  "description": "Full-stack QA Automation Framework — UI, API, Performance & CI/CD for AutomationExercise.com",
+  "author": "Khadijat Muhammad",
+  "license": "MIT",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:firefox": "cypress run --browser firefox",
+    "cy:run:headed": "cypress run --headed",
+    "newman:run": "newman run api-testing/postman/AutomationExercise-API.postman_collection.json -e api-testing/environments/dev.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/newman/newman-report.html",
+    "newman:staging": "newman run api-testing/postman/AutomationExercise-API.postman_collection.json -e api-testing/environments/staging.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/newman/newman-staging-report.html",
+    "test:ui": "npm run cy:run",
+    "test:api": "npm run newman:run",
+    "test:all": "npm run test:ui && npm run test:api",
+    "clean:reports": "rimraf reports/cypress/screenshots reports/cypress/videos reports/newman/*.html"
+  },
+  "dependencies": {
+    "newman": "^6.1.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.1.2",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.2",
+    "cypress": "^13.17.0",
+    "esbuild": "^0.25.0",
+    "rimraf": "^5.0.5"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/support/step_definitions/**/*.js"
+  }
+}

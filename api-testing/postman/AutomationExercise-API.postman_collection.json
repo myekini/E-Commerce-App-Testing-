@@ -1,0 +1,334 @@
+{
+  "info": {
+    "_postman_id": "ae-qa-collection-2025",
+    "name": "AutomationExercise.com — QA API Test Suite",
+    "description": "Comprehensive API test collection for automationexercise.com REST API.\n\nEndpoints tested:\n- Authentication (login / registration verification)\n- Products (list all, search)\n- User management\n- Cart operations\n\nRun via Newman:\nnewman run <collection> -e <environment> --reporters cli,htmlextra",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://automationexercise.com/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "POST — Verify Login (Valid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code should be 200",
+                  "// 📝 YOUR CODE HERE:",
+                  "// pm.test('Status code is 200', function() {",
+                  "//     pm.response.to.have.status(200);",
+                  "// });",
+                  "",
+                  "// Test 2: Response code in body should be 200",
+                  "// 📝 YOUR CODE HERE:",
+                  "// const jsonData = pm.response.json();",
+                  "// pm.test('Response body contains responseCode 200', function() {",
+                  "//     pm.expect(jsonData.responseCode).to.eql(200);",
+                  "// });",
+                  "",
+                  "// Test 3: User is verified - message should confirm this",
+                  "// 📝 YOUR CODE HERE:",
+                  "// pm.test('User is verified in response message', function() {",
+                  "//     pm.expect(jsonData.message).to.include('User exists!');",
+                  "// });",
+                  "",
+                  "// Test 4: Response time should be under 3000ms",
+                  "// 📝 YOUR CODE HERE:"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{validEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{validPassword}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": ["{{baseUrl}}"],
+              "path": ["verifyLogin"]
+            },
+            "description": "Verifies login credentials for a registered user. Uses dynamic environment variables for email/password."
+          }
+        },
+        {
+          "name": "POST — Verify Login (Invalid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code should be 200 (HTTP is fine, but API response code differs)",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 2: Response code in body should be 404 (user not found)",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 3: Response message should indicate incorrect credentials",
+                  "// 📝 YOUR CODE HERE"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "invalid@notregistered.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "WrongPassword123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": ["{{baseUrl}}"],
+              "path": ["verifyLogin"]
+            },
+            "description": "Verifies that invalid credentials return the correct error response."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛍️ Products",
+      "item": [
+        {
+          "name": "GET — Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code is 200",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 2: Response body contains 'products' array",
+                  "// 📝 YOUR CODE HERE:",
+                  "// const jsonData = pm.response.json();",
+                  "// pm.test('Response contains products array', function() {",
+                  "//     pm.expect(jsonData).to.have.property('products');",
+                  "// });",
+                  "",
+                  "// Test 3: Products array has more than 0 items",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 4: First product has required fields (id, name, price, category)",
+                  "// 📝 YOUR CODE HERE:",
+                  "// pm.test('Product has required fields', function() {",
+                  "//     const firstProduct = jsonData.products[0].product;",
+                  "//     pm.expect(firstProduct).to.have.all.keys('id', 'name', 'price', 'category');",
+                  "// });",
+                  "",
+                  "// Test 5: Response time under 3 seconds",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// PRE-BUILT: Set total product count as environment variable for chained tests",
+                  "const responseJson = pm.response.json();",
+                  "if (responseJson.products) {",
+                  "    pm.environment.set('totalProductCount', responseJson.products.length);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": ["{{baseUrl}}"],
+              "path": ["productsList"]
+            },
+            "description": "Retrieves the full list of all products. Validates schema, data integrity, and response time."
+          }
+        },
+        {
+          "name": "POST — Search Product (Valid Keyword)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code is 200",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 2: Response body contains 'products' array",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 3: Each returned product name contains the search term (case-insensitive)",
+                  "// 📝 YOUR CODE HERE:",
+                  "// pm.test('Search results contain keyword in product name', function() {",
+                  "//     const jsonData = pm.response.json();",
+                  "//     jsonData.products.forEach(item => {",
+                  "//         pm.expect(item.product.name.toLowerCase()).to.include('top');",
+                  "//     });",
+                  "// });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": ["{{baseUrl}}"],
+              "path": ["searchProduct"]
+            },
+            "description": "Searches for products matching a keyword. Validates that results are relevant to the search term."
+          }
+        },
+        {
+          "name": "GET — Get All Brands",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code is 200",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 2: Response contains 'brands' property",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 3: Brands list is not empty",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 4: Each brand has 'id' and 'brand' fields",
+                  "// 📝 YOUR CODE HERE"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": ["{{baseUrl}}"],
+              "path": ["brandsList"]
+            },
+            "description": "Retrieves all brands. Validates schema and that brands are present."
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 User Management",
+      "item": [
+        {
+          "name": "GET — Get User Detail by Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "// ✍️ KHADIJAH WRITES THE ASSERTIONS IN THIS BLOCK",
+                  "// ─────────────────────────────────────────────────────────────────",
+                  "",
+                  "// Test 1: Status code is 200",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 2: Response contains a 'user' object",
+                  "// 📝 YOUR CODE HERE",
+                  "",
+                  "// Test 3: User email in response matches the requested email",
+                  "// 📝 YOUR CODE HERE:",
+                  "// pm.test('Returned user email matches query', function() {",
+                  "//     const jsonData = pm.response.json();",
+                  "//     pm.expect(jsonData.user.email).to.eql(pm.environment.get('validEmail'));",
+                  "// });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{validEmail}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["getUserDetailByEmail"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{validEmail}}"
+                }
+              ]
+            },
+            "description": "Retrieves user details by email address. Uses environment variable for email."
+          }
+        }
+      ]
+    }
+  ]
+}

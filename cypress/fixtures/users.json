@@ -1,0 +1,17 @@
+{
+  "validUser": {
+    "name": "Khadijah Test User",
+    "email": "khadijah.test@qaproject.com",
+    "password": "Test@12345",
+    "firstName": "Khadijah",
+    "lastName": "Muhammad"
+  },
+  "invalidUser": {
+    "email": "notregistered@fake.com",
+    "password": "WrongPass999"
+  },
+  "wrongPasswordUser": {
+    "email": "khadijah.test@qaproject.com",
+    "password": "DefinitelyWrongPassword"
+  }
+}
